@@ -1,0 +1,42 @@
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+
+
+      <%= form_with(model: quiz, html: { class: "needs-validation" }) do |form| %>
+        <% if quiz.errors.any? %>
+          <div class="alert alert-danger">
+            <h5><%= pluralize(quiz.errors.count, "error") %> prohibited this quiz from being saved:</h5>
+            <ul class="mb-0">
+              <% quiz.errors.each do |error| %>
+                <li><%= error.full_message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div class="mb-3">
+          <%= form.label :title, class: "form-label" %>
+          <%= form.text_field :title, class: "form-control", placeholder: "Enter quiz title" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :course_id, "Select Course", class: "form-label" %>
+          <%= form.collection_select :course_id, Course.all, :id, :title, { prompt: "Choose a course" }, class: "form-select" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :lesson_id, "Select Lesson", class: "form-label" %>
+          <%= form.collection_select :lesson_id, Lesson.all, :id, :title, { prompt: "Choose a lesson" }, class: "form-select" %>
+        </div>
+
+        <div class="d-grid">
+          <%= form.button type: "submit", class: "btn btn-primary" do %>
+            <i class="bi bi-save me-1"></i> Save Quiz
+          <% end %>
+        </div>
+      <% end %>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+---
+engine_version: 0.4.37
+file_version: 2025-07-14 09:00:39.106732000 Z
+resources: []
+configs:
+- key: header.links
+  value:
+  - name: Reports
+    link_type: reports
+  - name: Forms
+    link_type: forms
+  - name: "⭐ Star on GitHub"
+    path: https://github.com/motor-admin/motor-admin-rails
+  - conditions: []
+    type: header
+    name: Back
+    path: http://127.0.0.1:3000/
+    link_type: header
+  updated_at: 2025-07-14 09:00:39.106732000 +00:00
+queries: []
+dashboards: []
+forms: []
+alerts: []
+api_configs:
+- id: 1
+  name: origin
+  url: "/"
+  preferences: {}
+  description:
+  updated_at: 2025-07-14 08:38:18.536476000 +00:00

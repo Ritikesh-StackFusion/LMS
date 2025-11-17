@@ -1,0 +1,27 @@
+<%= form_with model: [@course, @assignment, @submission], local: true do |form| %>
+  <% if submission.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(submission.errors.count, "error") %> prohibited this submission from being saved:</h4>
+      <ul>
+        <% submission.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form.hidden_field :assignment_id, value: @assignment.id %>
+  <%= form.hidden_field :user_id, value: current_user.id %>
+
+  <div class="mb-3">
+    <%= form.label :file, "Upload File" %>
+    <%= form.file_field :file, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :feedback %>
+    <%= form.text_area :feedback, class: "form-control" %>
+  </div>
+
+  <%= form.submit "Submit Assignment", class: "btn btn-primary" %>
+<% end %>

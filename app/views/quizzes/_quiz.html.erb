@@ -1,0 +1,17 @@
+<br>
+<div id="<%= dom_id quiz %>" class="mb-4">
+  <p>
+    <strong>Title:</strong>
+    <%= quiz.title %>
+  </p>
+
+  <p>
+    <strong>Course:</strong>
+    <%= quiz.course&.title || "N/A" %>
+  </p>
+
+  <p>
+    <strong>Lesson:</strong>
+    <%= quiz.lesson&.title || "N/A" %>
+  </p>
+</div>

@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Quiz attempts" %>
+
+<h1>Quiz attempts</h1>
+
+<div id="quiz_attempts">
+  <% @quiz_attempts.each do |quiz_attempt| %>
+    <%= render quiz_attempt %>
+    <p>
+      <%= link_to "Show this quiz attempt", quiz_attempt %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New quiz attempt", new_quiz_attempt_path %>

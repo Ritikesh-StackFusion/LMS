@@ -1,0 +1,42 @@
+<%= form_with(model: course, local: true, html: { class: "card shadow-sm p-4 border-0 rounded-4" }) do |form| %>
+  <% if course.errors.any? %>
+    <div class="alert alert-danger">
+      <h5><%= pluralize(course.errors.count, "error") %> prohibited this course from being saved:</h5>
+      <ul class="mb-0">
+        <% course.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :title, class: "form-label fw-semibold" %>
+    <%= form.text_field :title, class: "form-control", placeholder: "Enter course title" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :description, class: "form-label fw-semibold" %>
+    <%= form.text_area :description, class: "form-control", placeholder: "Write a brief description", rows: 4 %>
+  </div>
+
+  <div class="mb-3 form-check">
+    <%= form.check_box :published, class: "form-check-input", id: "course_published" %>
+    <%= form.label :published, class: "form-check-label", for: "course_published" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :user_id, "Instructor", class: "form-label fw-semibold" %>
+
+    <% if User.where(role: "instructor").exists? %>
+      <%= form.collection_select :user_id, User.where(role: "instructor"), :id, :name,
+            { prompt: "Select Instructor" }, { class: "form-select" } %>
+    <% else %>
+      <p class="text-danger mt-2">No instructors available. Please create one first.</p>
+    <% end %>
+  </div>
+
+  <div class="text-end">
+    <%= form.submit(course.new_record? ? "Create Course" : "Update Course", class: "btn btn-primary") %>
+  </div>
+<% end %>

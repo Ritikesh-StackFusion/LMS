@@ -1,0 +1,21 @@
+<div class="col">
+  <div class="card h-100 shadow border-0 rounded-4 p-2" style="background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(10px);">
+    <img src="https://img.freepik.com/free-vector/laptop-with-program-code-isometric-icon-software-development-programming-applications-dark-neon_39422-971.jpg?semt=ais_hybrid&w=740" class="card-img-top rounded-4" alt="Course Thumbnail">
+
+    <div class="card-body">
+      <h5 class="card-title fw-semibold text-dark"><%= course.title %></h5>
+      <p class="card-text text-muted small"><%= truncate(course.description, length: 80) %></p>
+      <p class="mb-2 small text-muted">
+        <i class="bi bi-person-fill"></i>
+        Instructor: <%= course.instructor&.name || "Unknown" %>
+      </p>
+      <span class="badge bg-<%= course.published? ? 'success' : 'secondary' %>">
+        <%= course.published? ? "Published" : "Draft" %>
+      </span>
+    </div>
+
+    <div class="card-footer bg-transparent border-0 d-flex flex-column gap-2">
+      <%= link_to "View", course_path(course), class: "btn btn-outline-dark w-100" %>
+    </div>
+  </div>
+</div>

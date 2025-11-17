@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  quiz: one
+  question_text: MyText
+  question_type: MyString
+  options: MyText
+  correct_answer: MyText
+
+two:
+  quiz: two
+  question_text: MyText
+  question_type: MyString
+  options: MyText
+  correct_answer: MyText

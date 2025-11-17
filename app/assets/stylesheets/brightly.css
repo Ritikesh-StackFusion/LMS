@@ -1,0 +1,135 @@
+
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #ffffff;
+  color: #333;
+}
+
+.login-container {
+  max-width: 900px;
+  margin: 0 auto; /* centers horizontally */
+  padding: 60px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh; /* makes it fill full height of viewport */
+  box-shadow: 1;
+}
+
+
+
+.navbar {
+  background-color: rgba(237, 246, 255, 0.7) !important; /* faded blue with transparency */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); /* for Safari */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+
+.hero {
+  min-height: 85vh;
+  background-color: #ffffff;
+  padding-top: 80px;
+  display: flex;
+  align-items: center;
+}
+
+
+
+/*.glass-card {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease-in-out;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+}*/
+
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.85); /* almost solid white */
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease-in-out;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+
+
+/* Optional: Icon styling */
+.icon-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+
+.cta {
+  background-color: #f8f9fa;
+}
+
+.btn-primary {
+  background-color: #3B82F6;
+  border-color: #3B82F6;
+}
+
+.btn-primary:hover {
+  background-color: #2563EB;
+  border-color: #2563EB;
+}
+
+.btn-outline-primary:hover {
+  background-color: #3B82F6;
+  color: white;
+}
+
+
+.footer {
+  background-color: #3B82F6;
+}
+
+.footer-link {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+  color: #fff;
+}
+
+
+
+.card {
+  transition: transform 0.2s ease-in-out;
+  border-color: #2563EB;
+
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+

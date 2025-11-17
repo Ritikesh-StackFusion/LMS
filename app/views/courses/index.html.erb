@@ -1,0 +1,29 @@
+<% content_for :title, "Courses" %>
+
+<div class="container my-5">
+  <% if user_signed_in? && (current_user.role == "admin" || current_user.role == "instructor") %>
+    <h2 class="fw-bold mb-4">Explore Courses you created <%= current_user.name %></h2>
+    <div class="mt-4 text-end">
+      <%= link_to new_course_path, class: "btn btn-primary" do %>
+        <i class="bi bi-plus-lg me-1"></i> New Course
+      <% end %>
+    </div>
+  <% else %>
+    <h2 class="fw-bold mb-4">Grab Your Course, <%= current_user.name %></h2>
+  <% end %>
+
+  <hr />
+
+  <% if @courses.any? %>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+      <% @courses.each do |course| %>
+        <%= render partial: "course", locals: { course: course } %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="alert alert-warning text-center rounded-4 shadow-sm my-5">
+      <i class="bi bi-exclamation-circle-fill me-2"></i>
+      No courses available at the moment.
+    </div>
+  <% end %>
+</div>

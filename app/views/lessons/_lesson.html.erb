@@ -1,0 +1,47 @@
+<div id="<%= dom_id lesson %>">
+  <p>
+    <strong>Course:</strong>
+    <%= lesson.course_id %>
+  </p>
+
+  <p>
+    <strong>Title:</strong>
+    <%= lesson.title %>
+  </p>
+
+  <p>
+    <strong>Content:</strong>
+    <%= lesson.content %>
+  </p>
+
+  <p>
+    <strong>Position:</strong>
+    <%= lesson.position %>
+  </p>
+
+  <p>
+    <strong>Release date:</strong>
+    <%= lesson.release_date %>
+  </p>
+
+  <% if lesson&.video&.attached? %>
+    <div class="mb-4">
+      <h5>Lesson Video</h5>
+      <video width="350px" controls>
+        <source src="<%= url_for(lesson.video) %>" type="<%= lesson.video.content_type %>">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  <% else %>
+    <p class="text-muted"><em>No video uploaded.</em></p>
+  <% end %>
+
+  <% if lesson&.pdf&.attached? %>
+    <div class="mb-4">
+      <h5>Lesson PDF</h5>
+      <%= link_to "Download PDF", url_for(lesson.pdf), class: "btn btn-outline-primary", target: "_blank" %>
+    </div>
+  <% else %>
+    <p class="text-muted"><em>No PDF uploaded.</em></p>
+  <% end %>
+</div>

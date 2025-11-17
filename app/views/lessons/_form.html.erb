@@ -1,0 +1,69 @@
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-4">
+          <h3 class="mb-4 text-primary">
+            <i class="bi bi-journal-plus me-2"></i>Create / Edit Lesson
+          </h3>
+
+          <%= form_with(model: [@course, lesson], html: { class: "needs-validation" }) do |form| %>
+
+            <% if lesson.errors.any? %>
+              <div class="alert alert-danger">
+                <h5><%= pluralize(lesson.errors.count, "error") %> prohibited this lesson from being saved:</h5>
+                <ul>
+                  <% lesson.errors.each do |error| %>
+                    <li><%= error.full_message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+
+            <div class="mb-3">
+              <%= form.label :course_id, "Select Course", class: "form-label" %>
+              <%= form.collection_select :course_id, current_user.courses, :id, :title, { prompt: "Choose a course" }, class: "form-select" %>
+            </div>
+
+            <div class="mb-3">
+              <%= form.label :title, class: "form-label" %>
+              <%= form.text_field :title, class: "form-control", placeholder: "Enter lesson title" %>
+            </div>
+
+            <div class="mb-3">
+              <%= form.label :content, class: "form-label" %>
+              <%= form.text_area :content, class: "form-control", rows: 5, placeholder: "Lesson content" %>
+            </div>
+
+            <div class="mb-3">
+              <%= form.label :position, class: "form-label" %>
+              <%= form.number_field :position, class: "form-control" %>
+            </div>
+
+            <div class="mb-3">
+              <%= form.label :release_date, class: "form-label" %>
+              <%= form.date_field :release_date, class: "form-control" %>
+            </div>
+
+            <div class="mb-3">
+              <%= form.label :video, class: "form-label" %>
+              <%= form.file_field :video, class: "form-control" %>
+            </div>
+
+            <div class="mb-3">
+              <%= form.label :pdf, class: "form-label" %>
+              <%= form.file_field :pdf, class: "form-control" %>
+            </div>
+
+            <div class="d-grid">
+              <%= form.submit class: "btn btn-primary" do %>
+                <i class="bi bi-save me-1"></i>Save Lesson
+              <% end %>
+            </div>
+
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

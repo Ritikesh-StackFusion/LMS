@@ -1,0 +1,11 @@
+<% content_for :title, "New quiz response" %>
+
+<h1>New quiz response</h1>
+
+<%= render "form", quiz_response: @quiz_response %>
+
+<br>
+
+<div>
+  <%= link_to "Back to quiz responses", quiz_responses_path %>
+</div>

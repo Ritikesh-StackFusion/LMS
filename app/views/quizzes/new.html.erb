@@ -1,0 +1,13 @@
+<% content_for :title, "New quiz" %>
+
+<h2 class="pt-5 mb-4 text-center text-primary">
+  <i class="bi bi-pencil-square me-2"></i>New Quiz
+</h2>
+
+<%= render "form", quiz: @quiz %>
+
+<br>
+
+<div>
+  <%= link_to "Back to quizzes", quizzes_path %>
+</div>

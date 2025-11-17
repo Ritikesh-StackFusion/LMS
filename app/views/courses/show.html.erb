@@ -1,0 +1,126 @@
+<p class="text-success text-center fw-semibold"><%= notice %></p>
+
+<div class="container my-5">
+  <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+    <div class="row g-0">
+      <div class="col-md-5 bg-light d-flex align-items-center justify-content-center p-4">
+        <img src="https://img.freepik.com/free-vector/laptop-with-program-code-isometric-icon-software-development-programming-applications-dark-neon_39422-971.jpg?semt=ais_hybrid&w=740" class="img-fluid rounded-3 shadow-sm" alt="Course Thumbnail" style="max-height: 280px;">
+      </div>
+
+      <div class="col-md-7 p-5">
+        <h1 class="fw-bold text-primary mb-3"><%= @course.title %></h1>
+        <p class="mb-3"><span class="fw-semibold">Description:</span> <%= @course.description %></p>
+
+        <p>
+          <span class="fw-semibold">Published:</span>
+          <% if @course.published %>
+            <span class="badge bg-success ms-2">Published</span>
+          <% else %>
+            <span class="badge bg-secondary ms-2">Not Published</span>
+          <% end %>
+        </p>
+
+        <p>
+          <span class="fw-semibold">Instructor:</span>
+          <span class="text-dark ms-2"><%= @course.instructor&.name || "N/A" %></span>
+        </p>
+
+        <div class="mt-4 d-flex flex-wrap gap-2">
+          <%= link_to edit_course_path(@course), class: "btn btn-outline-primary" do %>
+            <i class="bi bi-pencil-square me-1"></i> Edit
+          <% end %>
+
+          <%= link_to courses_path, class: "btn btn-outline-secondary" do %>
+            <i class="bi bi-arrow-left-circle me-1"></i> Back
+          <% end %>
+
+          <%= button_to @course, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" do %>
+            <i class="bi bi-trash-fill me-1"></i> Delete
+          <% end %>
+
+          <% if @lessons.present? %>
+            <% if (current_user.role == "student" && current_user.enrolled_courses.include?(@course)) || 
+                  (current_user.role == "instructor" && @course.instructor == current_user) || 
+                  current_user.role == "admin" %>
+              <button class="btn btn-outline-primary w-100" type="button" data-bs-toggle="collapse" data-bs-target="#lessonsCollapse" aria-expanded="false" aria-controls="lessonsCollapse">
+                <i class="bi bi-journal-bookmark-fill me-1"></i> Show Lessons
+              </button>
+            <% end %>
+          <% else %>
+            <% if current_user.role == "instructor" && @course.instructor == current_user %>
+              <div class="alert alert-info mt-3">
+                <i class="bi bi-exclamation-circle me-2"></i>
+                No lessons have been created yet.
+                <%= link_to "Create your first lesson", new_course_lesson_path(@course), class: "btn btn-sm btn-primary ms-2" %>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <% if current_user.role == "student" %>
+    <div class="mt-5 text-center">
+      <% if current_user.enrolled_courses.include?(@course) %>
+        <div class="alert alert-success d-inline-block px-4 py-2 rounded-pill shadow-sm">
+          <i class="bi bi-check-circle-fill me-2"></i> You are already enrolled in this course.
+        </div>
+      <% else %>
+        <div class="d-flex justify-content-center">
+          <%= form_with model: Enrollment.new, url: enrollments_path, local: true, class: "d-inline" do |f| %>
+            <%= f.hidden_field :course_id, value: @course.id %>
+            <%= f.submit class: "btn btn-lg btn-primary rounded-pill px-4 shadow" do %>
+              <i class="bi bi-bookmark-plus-fill me-2"></i>Enroll Now
+            <% end %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if @lessons.present? %>
+    <div class="collapse mt-5" id="lessonsCollapse">
+      <h3 class="mb-3">Lessons</h3>
+      <div class="accordion" id="lessonsAccordion">
+        <% @lessons.each_with_index do |lesson, index| %>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="heading<%= index %>">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse<%= index %>" aria-expanded="false" aria-controls="collapse<%= index %>">
+                <%= "#{lesson.position}. #{lesson.title}" %>
+              </button>
+            </h2>
+            <div id="collapse<%= index %>" class="accordion-collapse collapse" aria-labelledby="heading<%= index %>" data-bs-parent="#lessonsAccordion">
+              <div class="accordion-body">
+                <p><strong>Release Date:</strong> <%= lesson.release_date %></p>
+                <p><strong>Content:</strong> <%= truncate(strip_tags(lesson.content), length: 100) %></p>
+
+                <% if lesson.video.attached? %>
+                  <video width="320" controls class="mb-2">
+                    <source src="<%= url_for(lesson.video) %>" type="<%= lesson.video.content_type %>">
+                    Your browser does not support the video tag.
+                  </video>
+                <% else %>
+                  <p class="text-muted"><i class="bi bi-file-earmark-play-fill"></i> <em>No video uploaded.</em></p>
+                <% end %>
+
+                <% if lesson.pdf.attached? %>
+                  <p>
+                    <i class="bi bi-file-earmark-pdf-fill"></i>
+                    <%= link_to "Download PDF", lesson.pdf, target: "_blank" %>
+                  </p>
+                <% else %>
+                  <p class="text-muted"><i class="bi bi-file-earmark-text"></i> <em>No file uploaded.</em></p>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+ <%= render "courses/quiz" %>
+
+ <%= render "courses/assignment" %>

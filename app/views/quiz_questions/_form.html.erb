@@ -1,0 +1,65 @@
+<div class="card shadow-sm p-4">
+  <h3 class="mb-4 text-primary">Create New Quiz Question</h3>
+
+  <%= form_with(model: quiz_question, local: true) do |form| %>
+    <% if quiz_question.errors.any? %>
+      <div class="alert alert-danger">
+        <h5><%= pluralize(quiz_question.errors.count, "error") %> prohibited this question from being saved:</h5>
+        <ul>
+          <% quiz_question.errors.each do |error| %>
+            <li><%= error.full_message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="mb-3">
+      <%= form.label :quiz_id, class: "form-label fw-semibold" %>
+      <%= form.number_field :quiz_id, class: "form-control" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :question_text, "Question", class: "form-label fw-semibold" %>
+      <%= form.text_area :question_text, class: "form-control", rows: 3 %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :question_type, "Select Question Type", class: "form-label fw-semibold" %><br>
+
+      <% ['MCQ'].each_with_index do |type, index| %>
+        <div class="form-check form-check-inline">
+          <%= form.radio_button :question_type, type, id: "question_type_#{index}", class: "form-check-input" %>
+          <%= form.label "question_type_#{index}", type, class: "form-check-label" %>
+        </div>
+      <% end %>
+    </div>
+
+
+    <div class="mb-3">
+      <%= form.label :options, "Options (comma-separated)", class: "form-label fw-semibold" %>
+      <%= form.text_area :options, class: "form-control", rows: 2, placeholder: "Option A, Option B, Option C" %>
+
+      <% if quiz_question.options.present? %>
+        <hr>
+        <label class="form-label mt-3">Preview Options:</label>
+        <% quiz_question.options.to_s.split(',').map(&:strip).each_with_index do |option, index| %>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" disabled>
+            <label class="form-check-label">
+              <%= option %>
+            </label>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :correct_answer, class: "form-label fw-semibold" %>
+      <%= form.text_area :correct_answer, class: "form-control", rows: 2, placeholder: "Correct option text" %>
+    </div>
+
+    <div class="text-center mt-4">
+      <%= form.submit "Save Question", class: "btn btn-success px-4" %>
+    </div>
+  <% end %>
+</div>

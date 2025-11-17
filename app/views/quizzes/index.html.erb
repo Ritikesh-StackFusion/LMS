@@ -1,0 +1,59 @@
+<p style="color: green"><%= notice %></p>
+<% content_for :title, "Quizzes" %>
+
+<h1 class="mb-4 text-center">Quizzes</h1>
+<hr>
+
+<div class="row align-items-end g-3 mb-4">
+  <div class="col-md-6">
+    <%= form_with url: quizzes_path, method: :get, local: true do |f| %>
+      <div class="row g-2 align-items-center">
+        <div class="col-auto">
+          <%= f.label :course_id, "Filter by Course", class: "form-label fw-semibold" %>
+        </div>
+        <div class="col-auto">
+          <%= f.select :course_id,
+              options_from_collection_for_select(@courses, :id, :title, params[:course_id]),
+              { include_blank: "All Courses" },
+              class: "form-select" %>
+        </div>
+        <div class="col-auto">
+          <%= f.submit "Filter", class: "btn btn-outline-primary" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="col-md-6 text-md-end">
+    <%= link_to " New Quiz", new_quiz_path, class: "btn btn-primary" %>
+  </div>
+</div>
+<hr>
+
+<div id="quizzes">
+  <% if @quizzes.any? %>
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+      <% @quizzes.each do |quiz| %>
+        <div class="col">
+          <div class="card h-100 border-0 shadow rounded-4 quiz-card">
+            <div class="card-body">
+              <h5 class="card-title text-primary fw-bold">
+                <i class="bi bi-patch-question-fill me-1"></i> <%= quiz.title %>
+              </h5>
+              <p class="card-text text-muted">
+                <i class="bi bi-clock me-1"></i>Created on: <%= quiz.created_at.strftime("%d %b %Y") %>
+              </p>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+              <%= link_to "View Quiz", quiz, class: "btn btn-sm btn-outline-primary w-100" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="alert alert-warning text-center rounded-4 shadow-sm mt-4">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i> No quizzes found for the selected course.
+    </div>
+  <% end %>
+</div>

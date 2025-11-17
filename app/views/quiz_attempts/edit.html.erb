@@ -1,0 +1,12 @@
+<% content_for :title, "Editing quiz attempt" %>
+
+<h1>Editing quiz attempt</h1>
+
+<%= render "form", quiz_attempt: @quiz_attempt %>
+
+<br>
+
+<div>
+  <%= link_to "Show this quiz attempt", @quiz_attempt %> |
+  <%= link_to "Back to quiz attempts", quiz_attempts_path %>
+</div>

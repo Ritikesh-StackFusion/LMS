@@ -1,0 +1,12 @@
+<% content_for :title, "Editing Lesson" %>
+
+<h1 class="mb-4 text-primary">Editing Lesson</h1>
+
+<%= render "form", lesson: @lesson %>
+
+<br>
+
+<div>
+  <%= link_to "Show this lesson", course_lesson_path(@lesson.course, @lesson), class: "btn btn-outline-primary btn-sm" %>
+  <%= link_to "Back to lessons", course_lessons_path(@lesson.course), class: "btn btn-outline-secondary btn-sm ms-2" %>
+</div>

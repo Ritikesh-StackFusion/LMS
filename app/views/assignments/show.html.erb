@@ -1,0 +1,66 @@
+<p class="text-success"><%= notice %></p>
+
+<% content_for :title, "Assignment Details" %>
+
+<div class="container my-5">
+  <!-- Assignment Details -->
+  <div class="card shadow-sm border-0 rounded-4 mb-4">
+    <div class="card-body">
+      <h3 class="card-title text-primary mb-3">
+        <i class="bi bi-journal-text me-2"></i><%= @assignment.title %>
+      </h3>
+      <p class="card-text"><%= simple_format(@assignment.description) %></p>
+      <p class="card-text text-muted">
+        <i class="bi bi-calendar-event me-1"></i>
+        <strong>Due Date:</strong> <%= @assignment.due_date.strftime("%b %d, %Y") %>
+      </p>
+    </div>
+  </div>
+
+  <!-- Assignment Controls -->
+  <div class="d-flex gap-2 mb-5">
+    <%= link_to edit_course_assignment_path(@assignment.course, @assignment), class: "btn btn-warning" do %>
+      <i class="bi bi-pencil-square me-1"></i> Edit
+    <% end %>
+
+    <%= button_to course_assignment_path(@assignment.course, @assignment),
+                  method: :delete,
+                  data: { confirm: "Are you sure?" },
+                  class: "btn btn-danger" do %>
+      <i class="bi bi-trash3-fill me-1"></i> Delete
+    <% end %>
+
+    <%= link_to course_assignments_path(@assignment.course), class: "btn btn-secondary" do %>
+      <i class="bi bi-arrow-left-circle me-1"></i> Back to Assignments
+    <% end %>
+  </div>
+
+  <!-- Other Assignments from This Course -->
+  <h4 class="text-primary mt-5">
+    <i class="bi bi-list-task me-2"></i>Other Assignments in "<%= @course.title %>"
+  </h4>
+
+  <%= link_to new_course_assignment_path(@course), class: "btn btn-outline-success mb-3 mt-2" do %>
+    <i class="bi bi-plus-circle me-1"></i> New Assignment
+  <% end %>
+
+  <% if @course.assignments.any? %>
+    <ul class="list-group">
+      <% @course.assignments.each do |assignment| %>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong><%= assignment.title %></strong><br>
+            <small class="text-muted">
+              <i class="bi bi-clock me-1"></i>Due: <%= assignment.due_date.strftime("%b %d, %Y") %>
+            </small>
+          </div>
+          <%= link_to course_assignment_path(@course, assignment), class: "btn btn-sm btn-outline-primary" do %>
+            <i class="bi bi-eye-fill me-1"></i> View
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="text-muted">No assignments yet.</p>
+  <% end %>
+</div>

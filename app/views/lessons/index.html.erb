@@ -1,0 +1,60 @@
+<div class="mb-3">
+  <%= link_to "← Back to Courses", courses_path, class: "btn btn-secondary btn-sm" %>
+</div>
+
+<h1 class="mb-4 text-primary">Lessons for "<%= @course.title %>"</h1>
+
+<% if current_user.role == "instructor" || current_user.role == "admin" %>
+  <div class="alert alert-info">
+    Add more lesson.
+    <%= link_to "Add more lesson", new_course_lesson_path(@course), class: "btn btn-primary btn-sm ms-2" %>
+  </div>
+<% end %>
+
+<% if @lessons.empty? %>
+  <div class="alert alert-info">
+    No lessons added yet.
+    <%= link_to "Create the first lesson", new_course_lesson_path(@course), class: "btn btn-primary btn-sm ms-2" %>
+  </div>
+<% else %>
+  <div class="accordion" id="lessonsAccordion">
+    <% @lessons.each_with_index do |lesson, index| %>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="heading<%= index %>">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse<%= index %>" aria-expanded="false" aria-controls="collapse<%= index %>">
+            <%= "#{lesson.position}. #{lesson.title}" %>
+          </button>
+        </h2>
+        <div id="collapse<%= index %>" class="accordion-collapse collapse" aria-labelledby="heading<%= index %>" data-bs-parent="#lessonsAccordion">
+          <div class="accordion-body">
+            <p><strong>Release Date:</strong> <%= lesson.release_date %></p>
+            <p><strong>Content:</strong> <%= truncate(strip_tags(lesson.content), length: 100) %></p>
+              <%= link_to "📘 Show Lesson", course_lesson_path(@course, lesson), class: "btn btn-sm btn-outline-primary mt-3" %>
+            <% if lesson.video.attached? %>
+              <video width="320" controls class="mb-2">
+                <source src="<%= url_for(lesson.video) %>" type="<%= lesson.video.content_type %>">
+                Your browser does not support the video tag.
+              </video>
+            <% else %>
+              <p class="text-muted">
+                <i class="bi bi-file-earmark-play-fill"></i> <em>No video uploaded.</em>
+              </p>
+            <% end %>
+
+            <% if lesson.pdf.attached? %>
+              <p>
+                <i class="bi bi-file-earmark-pdf-fill"></i>
+                <%= link_to "Download PDF", lesson.pdf, target: "_blank" %>
+              </p>
+            <% else %>
+              <p class="text-muted">
+                <i class="bi bi-file-earmark-text"></i> <em>No file uploaded.</em>
+              </p>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+

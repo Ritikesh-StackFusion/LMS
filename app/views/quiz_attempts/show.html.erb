@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @quiz_attempt %>
+
+<div>
+  <%= link_to "Edit this quiz attempt", edit_quiz_attempt_path(@quiz_attempt) %> |
+  <%= link_to "Back to quiz attempts", quiz_attempts_path %>
+
+  <%= button_to "Destroy this quiz attempt", @quiz_attempt, method: :delete %>
+</div>
