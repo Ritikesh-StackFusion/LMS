@@ -71,12 +71,12 @@ class QuizQuestionsController < ApplicationController
     unless existing_response
       is_correct = selected_option.strip.downcase == @quiz_question.correct_answer.strip.downcase
 
-      
+
       attempt.score += 1 if is_correct
       attempt.submitted_at = Time.current
       attempt.save!
 
-      
+
       QuizResponse.create!(
         quiz_attempt_id: attempt.id,
         quiz_question_id: @quiz_question.id,

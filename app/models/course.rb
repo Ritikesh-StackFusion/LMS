@@ -21,5 +21,4 @@ class Course < ApplicationRecord
       errors.add(:published, "cannot be true without at least one lesson.")
     end
   end
-  
 end

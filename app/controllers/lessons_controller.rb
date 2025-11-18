@@ -2,9 +2,9 @@ class LessonsController < ApplicationController
   before_action :authenticate_user!
   before_action :set_course
   before_action :set_lesson, only: %i[show edit update destroy]
-  before_action :ensure_owns_course!, only: [:create, :new]
+  before_action :ensure_owns_course!, only: [ :create, :new ]
 
-  
+
   def index
     @lessons = @course.lessons.order(:position)
   end

@@ -73,15 +73,13 @@ class QuizAttemptsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_quiz_attempt
-      #@quiz_attempt = QuizAttempt.find(params.expect(:id))
+      # @quiz_attempt = QuizAttempt.find(params.expect(:id))
       @quiz_attempt = QuizAttempt.find(params[:id])
-
     end
-   
+
     # Only allow a list of trusted parameters through.
     def quiz_attempt_params
       params.require(:quiz_attempt).permit(:user_id, :quiz_id, :score, :submitted_at,
-        quiz_responses_attributes: [:quiz_question_id, :answer])
+        quiz_responses_attributes: [ :quiz_question_id, :answer ])
     end
-
 end

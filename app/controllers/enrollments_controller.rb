@@ -52,12 +52,12 @@ class EnrollmentsController < ApplicationController
   end
 
   private
-  
+
     def set_enrollment
       @enrollment = Enrollment.find(params.expect(:id))
     end
 
-    
+
     def enrollment_params
       params.expect(enrollment: [ :user_id, :course_id, :enrolled_on ])
     end

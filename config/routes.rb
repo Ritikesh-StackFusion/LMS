@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  mount Motor::Admin => '/motor_admin'
+  mount Motor::Admin => "/motor_admin"
   resources :submissions
   resources :assignments
   resources :quiz_responses
@@ -10,7 +10,7 @@ Rails.application.routes.draw do
   # resources :lessons
   # resources :courses
   get "home/index"
-  get "contactus",to: "home#contactus"
+  get "contactus", to: "home#contactus"
   devise_for :users
 
   resources :quiz_questions do
@@ -20,29 +20,29 @@ Rails.application.routes.draw do
 
   namespace :admin do
     get "dashboard/index"
-    get 'dashboard', to: 'dashboard#index'
+    get "dashboard", to: "dashboard#index"
   end
 
   namespace :instructor do
-    get 'dashboard', to: 'dashboard#index'
-    resources :submissions, only: [:edit, :update]
+    get "dashboard", to: "dashboard#index"
+    resources :submissions, only: [ :edit, :update ]
   end
 
   namespace :student do
-    get 'dashboard', to: 'dashboard#index'
+    get "dashboard", to: "dashboard#index"
   end
 
   resources :courses do
     resources :lessons
-    resources :enrollments,  only: [:create]
+    resources :enrollments,  only: [ :create ]
     resources :quizzes
     resources :assignments do
-      resources :submissions, only: [:new, :create, :index, :show]
+      resources :submissions, only: [ :new, :create, :index, :show ]
     end
   end
 
   resources :quiz_attempts do
-    resources :quiz_responses, only: [:index, :show]
+    resources :quiz_responses, only: [ :index, :show ]
   end
   # resources :quiz_responses
 

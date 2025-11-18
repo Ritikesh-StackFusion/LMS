@@ -64,7 +64,7 @@ class SubmissionsController < ApplicationController
     def set_submission
       @course = Course.find(params[:course_id])
     end
-    
+
     def set_course
       @course = Course.find(params[:course_id])
     end

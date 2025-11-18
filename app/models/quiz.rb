@@ -5,7 +5,7 @@ class Quiz < ApplicationRecord
 
   has_many :quiz_attempts, dependent: :destroy
   has_many :quiz_questions, dependent: :destroy
-  
+
 
   validates :title, presence: true
   validate :need_to_have_course_or_lesson

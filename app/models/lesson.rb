@@ -19,7 +19,6 @@ class Lesson < ApplicationRecord
       errors.add(:course, "must belong to you")
     end
   end
- 
-  attr_accessor :user
 
+  attr_accessor :user
 end

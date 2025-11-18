@@ -1,7 +1,7 @@
 class CoursesController < ApplicationController
-  before_action :authenticate_user!, only: [:index]
+  before_action :authenticate_user!, only: [ :index ]
   before_action :set_course, only: %i[ show edit update destroy ]
-  before_action :authorize_instructor!, only: [:edit, :update, :destroy]
+  before_action :authorize_instructor!, only: [ :edit, :update, :destroy ]
 
   def index
     if current_user.role == "instructor"
@@ -19,7 +19,6 @@ class CoursesController < ApplicationController
       @courses = Course.where(published: true)
       @courses = @courses.where("LOWER(title) LIKE ? OR LOWER(description) LIKE ?", query, query) if query
     end
-  
   end
 
   def show
@@ -29,7 +28,6 @@ class CoursesController < ApplicationController
 
     @lessons = @course.lessons.order(:position) if show_lessons?
     @quizzes = @course.quizzes.includes(:quiz_questions)
-
   end
 
   def new
